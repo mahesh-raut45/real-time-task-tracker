@@ -1,0 +1,14 @@
+{
+  "name": "task-tracker-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.9.0",
+    "cors": "^2.8.5",
+    "graphql": "^16.8.1"
+  }
+}
