@@ -25,6 +25,7 @@ const typeDefs = `#graphql
   type Mutation {
     createTask(title: String!): Task!
     updateTaskStatus(id: ID!, status: TaskStatus!): Task!
+    deleteTask(id: ID!): Boolean!
   }
 `;
 
