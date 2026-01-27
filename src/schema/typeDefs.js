@@ -2,6 +2,12 @@ const typeDefs = `#graphql
   type User {
     id: ID!
     name: String!
+    email: String!
+  }
+
+  type AuthPayload {
+    token: String!
+    user: User!
   }
 
   enum TaskStatus {
@@ -23,6 +29,11 @@ const typeDefs = `#graphql
   }
 
   type Mutation {
+    #Auth
+    register(name: String!, email: String!, password: String!): AuthPayload!
+    login(email: String!, password: String!): AuthPayload!
+
+    #Task
     createTask(title: String!): Task!
     updateTaskStatus(id: ID!, status: TaskStatus!): Task!
     deleteTask(id: ID!): Boolean!

@@ -1,11 +1,22 @@
-import { users } from '../data/users.js';
+import jwt from "jsonwebtoken";
+
+const SECRET = "SUPER_SECRET_KEY";
 
 export const getContext = async ({ req }) => {
-  const token = req.headers.authorization;
+  const authHeader = req.headers.authorization || "";
+  console.log("AUTH HEADER:", authHeader);
 
-  if (token === 'token-123') {
-    return { user: users[0] };
+  if (authHeader.startsWith("Bearer ")) {
+    const token = authHeader.replace("Bearer ", "");
+
+    try {
+      const user = jwt.verify(token, SECRET);
+      return { user };
+    } catch (err) {
+      console.log("Invalid token");
+      return { user: null };
+    }
   }
 
-  return {};
+  return { user: null };
 };
